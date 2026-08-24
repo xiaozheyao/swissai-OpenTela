@@ -1,0 +1,32 @@
+name: TLA+ protocol models
+
+on:
+  pull_request:
+    paths:
+      - "spec/**"
+      - ".github/workflows/tla.yml"
+  push:
+    branches: [main]
+    paths:
+      - "spec/**"
+      - ".github/workflows/tla.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  model-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Parse and model-check specifications
+        run: ./spec/run-models.sh

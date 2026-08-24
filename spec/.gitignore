@@ -1,0 +1,5 @@
+.tools/
+states/
+*.out
+*.tmp
+*_TTrace_*
